@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стоматология «Улыбка» — Частная клиника в Москве</title>
+  <meta name="description" content="Современная стоматология в Москве. Лечение, имплантация, брекеты, отбеливание. Запись онлайн.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0E7B6C;
+      --teal-dark: #085C51;
+      --teal-light: #E8F5F3;
+      --white: #FFFFFF;
+      --off-white: #F8FAFA;
+      --text: #1C2B2B;
+      --muted: #5F7070;
+      --border: #D9E8E6;
+      --gold: #F59E0B;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    h1,h2,h3 { font-family: 'Montserrat', sans-serif; letter-spacing: -0.015em; }
+    h1 { font-size: clamp(30px, 4.5vw, 52px); font-weight: 800; line-height: 1.1; }
+    h2 { font-size: clamp(24px, 3.5vw, 38px); font-weight: 700; line-height: 1.2; }
+    h3 { font-size: clamp(16px, 2vw, 20px); font-weight: 600; }
+    p { font-size: 16px; line-height: 1.65; color: var(--muted); }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    @media(min-width:768px){ .container { padding: 0 40px; } }
+    section { padding: 60px 0; }
+    @media(min-width:1024px){ section { padding: 96px 0; } }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 28px; height: 50px; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; transition: all .2s ease; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .btn-teal:active { transform: scale(.97); }
+    .btn-outline { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+    .btn-outline:hover { background: var(--teal); color: #fff; }
+    .btn-full { width: 100%; }
+
+    /* HEADER */
+    .site-header { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--border); transition: box-shadow .3s; }
+    .site-header.shadow { box-shadow: 0 2px 16px rgba(0,0,0,.07); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+    .logo { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; color: var(--teal); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo-icon { width: 36px; height: 36px; background: var(--teal); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .nav-links { display: none; list-style: none; gap: 28px; }
+    @media(min-width:1024px){ .nav-links { display: flex; } }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .header-cta { display: none; }
+    @media(min-width:768px){ .header-cta { display: flex; align-items: center; gap: 16px; } }
+    .header-phone-link { color: var(--text); font-weight: 700; text-decoration: none; font-size: 15px; }
+    .burger { background: none; border: none; cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+    @media(min-width:1024px){ .burger { display: none; } }
+
+    /* MOBILE MENU */
+    .mobile-menu { position: fixed; inset: 0; background: var(--white); z-index: 200; display: flex; flex-direction: column; padding: 24px; transform: translateX(100%); transition: transform .3s ease; }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-close { align-self: flex-end; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--text); }
+    .mobile-nav { display: flex; flex-direction: column; margin-top: 24px; }
+    .mobile-nav a { color: var(--text); text-decoration: none; font-size: 20px; font-weight: 700; font-family: 'Montserrat', sans-serif; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .mobile-menu-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); padding: 72px 0 96px; }
+    .hero-grid { display: grid; gap: 48px; align-items: center; }
+    @media(min-width:1024px){ .hero-grid { grid-template-columns: 60fr 40fr; } }
+    .hero-overline { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 16px; }
+    .hero h1 { color: #fff; margin-bottom: 18px; }
+    .hero-sub { color: rgba(255,255,255,.78); font-size: 18px; max-width: 500px; margin-bottom: 32px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .btn-white { background: #fff; color: var(--teal); font-weight: 700; }
+    .btn-white:hover { background: #e8f5f3; }
+    .btn-ghost-white { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5); }
+    .btn-ghost-white:hover { background: rgba(255,255,255,.1); }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 12px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); padding: 8px 14px; border-radius: 100px; color: rgba(255,255,255,.9); font-size: 13px; font-weight: 500; }
+    .hero-img-box { background: rgba(255,255,255,.1); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .clinic-stat { display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,.12); border-radius: 14px; padding: 16px 20px; }
+    .clinic-stat-num { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 800; color: #fff; }
+    .clinic-stat-label { color: rgba(255,255,255,.75); font-size: 13px; }
+
+    /* SECTION LABELS */
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+    .section-title { color: var(--text); margin-bottom: 14px; }
+    .section-header { margin-bottom: 48px; }
+
+    /* SERVICES */
+    .services-grid { display: grid; gap: 20px; }
+    @media(min-width:640px){ .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(min-width:1024px){ .services-grid { grid-template-columns: repeat(3, 1fr); } }
+    .service-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px; transition: all .2s ease; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(14,123,108,.12); border-color: var(--teal); }
+    .s-icon { width: 52px; height: 52px; background: var(--teal-light); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
+    .service-card h3 { color: var(--text); margin-bottom: 8px; }
+    .service-card p { font-size: 14px; margin-bottom: 12px; }
+    .s-from { font-size: 13px; color: var(--teal); font-weight: 600; }
+
+    /* DOCTORS */
+    .doctors { background: var(--off-white); }
+    .doctors-grid { display: grid; gap: 24px; }
+    @media(min-width:640px){ .doctors-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(min-width:1024px){ .doctors-grid { grid-template-columns: repeat(3, 1fr); } }
+    .doctor-card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.06); transition: all .2s ease; }
+    .doctor-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(14,123,108,.12); }
+    .doctor-photo { height: 220px; background: linear-gradient(135deg, var(--teal-light), #c5e8e4); display: flex; align-items: center; justify-content: center; font-size: 64px; }
+    .doctor-info { padding: 20px; }
+    .doctor-info h3 { color: var(--text); font-size: 17px; margin-bottom: 4px; }
+    .doctor-spec { color: var(--teal); font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .doctor-exp { font-size: 13px; color: var(--muted); }
+
+    /* PRICING ACCORDION */
+    .pricing { background: var(--white); }
+    .accord-item { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+    .accord-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; cursor: pointer; background: var(--white); transition: background .2s; user-select: none; }
+    .accord-header:hover { background: var(--off-white); }
+    .accord-title { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 600; color: var(--text); }
+    .accord-arrow { color: var(--teal); font-size: 20px; transition: transform .25s; font-weight: 700; }
+    .accord-item.open .accord-arrow { transform: rotate(180deg); }
+    .accord-body { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .accord-item.open .accord-body { max-height: 400px; }
+    .accord-table { width: 100%; border-collapse: collapse; }
+    .accord-table td { padding: 12px 24px; font-size: 14px; border-top: 1px solid var(--border); }
+    .accord-table tr:nth-child(even) td { background: var(--off-white); }
+    .price-cell { color: var(--teal); font-weight: 600; white-space: nowrap; }
+
+    /* REVIEWS */
+    .reviews { background: var(--off-white); }
+    .reviews-grid { display: grid; gap: 20px; }
+    @media(min-width:768px){ .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(min-width:1024px){ .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review-card { background: var(--white); border-radius: 16px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+    .stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 12px; }
+    .review-text { font-size: 14px; color: var(--text); line-height: 1.65; font-style: italic; margin-bottom: 16px; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .ava { width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; font-family: 'Montserrat', sans-serif; flex-shrink: 0; }
+    .rev-name { font-weight: 600; font-size: 13px; color: var(--text); }
+    .rev-meta { font-size: 12px; color: var(--muted); }
+
+    /* APPOINTMENT FORM */
+    .appt { background: var(--teal); }
+    .appt-inner { max-width: 700px; margin: 0 auto; }
+    .appt h2 { color: #fff; margin-bottom: 8px; }
+    .appt .sub { color: rgba(255,255,255,.75); margin-bottom: 36px; font-size: 17px; }
+    .form-grid { display: grid; gap: 14px; }
+    @media(min-width:640px){ .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.8); }
+    .form-group input, .form-group select { height: 52px; padding: 0 16px; border-radius: 8px; border: 2px solid rgba(255,255,255,.2); background: rgba(255,255,255,.1); color: #fff; font-size: 15px; font-family: 'Inter', sans-serif; outline: none; transition: border .2s; -webkit-appearance: none; appearance: none; }
+    .form-group input::placeholder { color: rgba(255,255,255,.45); }
+    .form-group input:focus, .form-group select:focus { border-color: rgba(255,255,255,.6); }
+    .form-group select option { color: var(--text); background: var(--white); }
+    .form-span2 { grid-column: 1 / -1; }
+
+    /* CONTACTS */
+    .contacts { background: var(--white); }
+    .contacts-grid { display: grid; gap: 40px; }
+    @media(min-width:1024px){ .contacts-grid { grid-template-columns: 1fr 1fr; } }
+    .map-placeholder { background: var(--teal-light); border-radius: 16px; height: 360px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .contact-info h3 { color: var(--text); margin-bottom: 24px; }
+    .contact-row { display: flex; gap: 16px; margin-bottom: 20px; }
+    .contact-row-icon { width: 44px; height: 44px; background: var(--teal-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .contact-row-text strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 2px; }
+    .contact-row-text span { font-size: 14px; color: var(--muted); }
+
+    /* FOOTER */
+    .site-footer { background: #080F1F; padding: 48px 0 24px; }
+    .footer-grid { display: grid; gap: 32px; }
+    @media(min-width:768px){ .footer-grid { grid-template-columns: 2fr 1fr; } }
+    .footer-logo { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .footer-desc { color: rgba(255,255,255,.4); font-size: 13px; line-height: 1.65; }
+    .footer h4 { color: rgba(255,255,255,.5); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: rgba(255,255,255,.4); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .footer-links a:hover { color: var(--teal); }
+    .footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.07); text-align: center; }
+    .footer-bottom p { color: rgba(255,255,255,.25); font-size: 13px; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media(prefers-reduced-motion:reduce){ .reveal { transition: none !important; } }
+  /* BACK TO TOP */
+  .btt { position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 40px; height: 40px; border-radius: 50%; background: rgba(20,20,30,.85); border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.7); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; backdrop-filter: blur(8px); }
+  .btt.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .btt:hover { color: #fff; border-color: rgba(255,255,255,.5); }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mm">
+  <button class="mobile-close" onclick="toggleMenu(false)">✕</button>
+  <nav class="mobile-nav">
+    <a href="#services" onclick="toggleMenu(false)">Услуги</a>
+    <a href="#doctors" onclick="toggleMenu(false)">Врачи</a>
+    <a href="#pricing" onclick="toggleMenu(false)">Цены</a>
+    <a href="#appt" onclick="toggleMenu(false)">Запись</a>
+    <a href="#contacts" onclick="toggleMenu(false)">Контакты</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <a href="#appt" class="btn btn-teal btn-full" onclick="toggleMenu(false)">Записаться онлайн</a>
+    <a href="tel:+74951234567" class="btn btn-outline btn-full">📞 Позвонить</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" id="hdr">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo"><div class="logo-icon">🦷</div>Стоматология «Улыбка»</a>
+      <ul class="nav-links">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#doctors">Врачи</a></li>
+        <li><a href="#pricing">Цены</a></li>
+        <li><a href="#appt">Запись</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <div class="header-cta">
+        <a href="tel:+74951234567" class="header-phone-link">+7 (495) 123-45-67</a>
+        <a href="#appt" class="btn btn-teal" style="height:40px;padding:0 20px;font-size:14px;">Записаться</a>
+      </div>
+      <button class="burger" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-overline">Частная стоматология · Москва</div>
+        <h1>Ваша улыбка —<br>наша забота</h1>
+        <p class="hero-sub">Современная клиника с опытными врачами. Лечение без боли, европейские материалы, результат — навсегда.</p>
+        <div class="hero-btns">
+          <a href="#appt" class="btn btn-white">Записаться на приём</a>
+          <a href="tel:+74951234567" class="btn btn-ghost-white" style="height:44px;font-size:14px;white-space:nowrap;">📞 +7 (495) 123-45-67</a>
+        </div>
+        <div class="hero-badges">
+          <span class="badge">✓ Без боли</span>
+          <span class="badge">✓ Гарантия 3 года</span>
+          <span class="badge">✓ Пн–Пт 9:00–21:00</span>
+        </div>
+      </div>
+      <div class="hero-img-box">
+        <div class="clinic-stat"><div style="font-size:36px;margin-right:4px">🏆</div><div><div class="clinic-stat-num">12 лет</div><div class="clinic-stat-label">на рынке стоматологических услуг</div></div></div>
+        <div class="clinic-stat"><div style="font-size:36px;margin-right:4px">👨‍⚕️</div><div><div class="clinic-stat-num">8 врачей</div><div class="clinic-stat-label">узкие специалисты с опытом 7–20 лет</div></div></div>
+        <div class="clinic-stat"><div style="font-size:36px;margin-right:4px">⭐</div><div><div class="clinic-stat-num">4.9 / 5.0</div><div class="clinic-stat-label">средняя оценка на Яндекс Картах</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Наши услуги</div>
+      <h2 class="section-title">Полный спектр стоматологических услуг</h2>
+      <p>Всё — в одной клинике. Не нужно ехать к разным специалистам.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="s-icon">🦷</div><h3>Лечение кариеса</h3><p>Современные материалы, точечное лечение под микроскопом. Без боли.</p><div class="s-from">от 3 500 ₽</div></div>
+      <div class="service-card reveal"><div class="s-icon">✨</div><h3>Отбеливание</h3><p>Система Zoom 4 — на 6–10 тонов за один визит. Результат 1–2 года.</p><div class="s-from">от 15 000 ₽</div></div>
+      <div class="service-card reveal"><div class="s-icon">🔩</div><h3>Имплантация</h3><p>Импланты Nobel, Straumann и MIS. Пожизненная гарантия на конструкцию.</p><div class="s-from">от 45 000 ₽</div></div>
+      <div class="service-card reveal"><div class="s-icon">😁</div><h3>Брекеты и элайнеры</h3><p>Металлические, керамические, сапфировые брекеты. Элайнеры Invisalign.</p><div class="s-from">от 60 000 ₽</div></div>
+      <div class="service-card reveal"><div class="s-icon">👶</div><h3>Детская стоматология</h3><p>Мягкий подход, весёлая атмосфера. Лечение молочных и постоянных зубов.</p><div class="s-from">от 2 500 ₽</div></div>
+      <div class="service-card reveal"><div class="s-icon">🪥</div><h3>Протезирование</h3><p>Коронки, мосты, виниры, люминиры. Собственная зуботехническая лаборатория.</p><div class="s-from">от 12 000 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors" id="doctors">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Наши врачи</div>
+      <h2 class="section-title">Команда профессионалов</h2>
+      <p>Каждый врач — выпускник ведущих медицинских вузов с регулярным повышением квалификации.</p>
+    </div>
+    <div class="doctors-grid">
+      <div class="doctor-card reveal">
+        <div class="doctor-photo"><img src="images/doctor-1.jpg" alt="Иванов Сергей Петрович" style="width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+        <div class="doctor-info">
+          <h3>Иванов Сергей Петрович</h3>
+          <div class="doctor-spec">Ортопед, имплантолог</div>
+          <p class="doctor-exp">20 лет опыта · 1 200+ имплантаций</p>
+        </div>
+      </div>
+      <div class="doctor-card reveal">
+        <div class="doctor-photo"><img src="images/doctor-2.jpg" alt="Смирнова Анна Викторовна" style="width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+        <div class="doctor-info">
+          <h3>Петрова Анна Дмитриевна</h3>
+          <div class="doctor-spec">Терапевт, эстетика</div>
+          <p class="doctor-exp">15 лет опыта · Сертификат Zoom</p>
+        </div>
+      </div>
+      <div class="doctor-card reveal">
+        <div class="doctor-photo"><img src="images/doctor-3.jpg" alt="Петров Алексей Дмитриевич" style="width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+        <div class="doctor-info">
+          <h3>Смирнов Алексей Игоревич</h3>
+          <div class="doctor-spec">Ортодонт</div>
+          <p class="doctor-exp">12 лет опыта · Провайдер Invisalign</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING ACCORDION -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Стоимость лечения</div>
+      <h2 class="section-title">Прозрачные цены</h2>
+      <p>Стоимость зависит от сложности клинического случая. Точную сумму называем после осмотра.</p>
+    </div>
+    <div class="reveal">
+      <div class="accord-item open" id="a1">
+        <div class="accord-header" onclick="toggleAccord('a1')"><span class="accord-title">🦷 Лечение и терапия</span><span class="accord-arrow">▾</span></div>
+        <div class="accord-body">
+          <table class="accord-table"><tbody>
+            <tr><td>Консультация врача</td><td class="price-cell">Бесплатно</td></tr>
+            <tr><td>Лечение кариеса (1 поверхность)</td><td class="price-cell">от 3 500 ₽</td></tr>
+            <tr><td>Лечение глубокого кариеса</td><td class="price-cell">от 5 500 ₽</td></tr>
+            <tr><td>Лечение пульпита (1 канал)</td><td class="price-cell">от 8 000 ₽</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="accord-item" id="a2">
+        <div class="accord-header" onclick="toggleAccord('a2')"><span class="accord-title">✨ Эстетика и отбеливание</span><span class="accord-arrow">▾</span></div>
+        <div class="accord-body">
+          <table class="accord-table"><tbody>
+            <tr><td>Профессиональная чистка (Air Flow)</td><td class="price-cell">от 3 000 ₽</td></tr>
+            <tr><td>Отбеливание Zoom 4</td><td class="price-cell">от 15 000 ₽</td></tr>
+            <tr><td>Виниры (1 зуб)</td><td class="price-cell">от 18 000 ₽</td></tr>
+            <tr><td>Люминиры (1 зуб)</td><td class="price-cell">от 25 000 ₽</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="accord-item" id="a3">
+        <div class="accord-header" onclick="toggleAccord('a3')"><span class="accord-title">🔩 Имплантация и протезирование</span><span class="accord-arrow">▾</span></div>
+        <div class="accord-body">
+          <table class="accord-table"><tbody>
+            <tr><td>Имплант MIS (всё включено)</td><td class="price-cell">от 45 000 ₽</td></tr>
+            <tr><td>Имплант Nobel Biocare</td><td class="price-cell">от 80 000 ₽</td></tr>
+            <tr><td>Коронка на имплант</td><td class="price-cell">от 12 000 ₽</td></tr>
+            <tr><td>Металлокерамический мост (1 единица)</td><td class="price-cell">от 10 000 ₽</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Отзывы</div>
+      <h2 class="section-title">Нам доверяют тысячи пациентов</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="review-text">«Наконец-то нашла стоматологию, куда ходить не страшно. Доктор Петрова — настоящий профессионал, всё объяснила и сделала без боли.»</p><div class="reviewer"><div class="ava">ЕН</div><div><div class="rev-name">Елена Новикова</div><div class="rev-meta">Яндекс Карты · 2 недели назад</div></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="review-text">«Поставили 2 импланта Nobel. Хирург Иванов — золотые руки. Восстановление прошло быстро, результатом очень доволен.»</p><div class="reviewer"><div class="ava">ВК</div><div><div class="rev-name">Виктор Кузнецов</div><div class="rev-meta">Google Maps · 1 месяц назад</div></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="review-text">«Детский стоматолог просто чудо! Ребёнок теперь сам просится на приём. Уютная атмосфера, мультики, призы. Рекомендую всем!»</p><div class="reviewer"><div class="ava">ОС</div><div><div class="rev-name">Ольга Смирнова</div><div class="rev-meta">2ГИС · 3 недели назад</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT FORM -->
+<section class="appt" id="appt">
+  <div class="container">
+    <div class="appt-inner reveal">
+      <div class="section-label" style="color:rgba(255,255,255,.6)">Онлайн-запись</div>
+      <h2>Запишитесь на приём</h2>
+      <p class="sub">Заполните форму — администратор перезвонит в течение 15 минут для подтверждения.</p>
+      <form id="apptForm" onsubmit="submitAppt(event)">
+        <div class="form-grid">
+          <div class="form-group"><label>Ваше имя</label><input type="text" placeholder="Иван Иванов" required></div>
+          <div class="form-group"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
+          <div class="form-group"><label>Услуга</label>
+            <select><option>Консультация (бесплатно)</option><option>Лечение кариеса</option><option>Отбеливание</option><option>Имплантация</option><option>Брекеты / Элайнеры</option><option>Детская стоматология</option><option>Протезирование</option></select>
+          </div>
+          <div class="form-group"><label>Удобное время</label>
+            <select><option>Утро (9:00 – 12:00)</option><option>День (12:00 – 17:00)</option><option>Вечер (17:00 – 21:00)</option><option>Любое</option></select>
+          </div>
+          <div class="form-group form-span2">
+            <button type="submit" class="btn btn-white btn-full" id="apptBtn" style="height:54px;font-size:16px;">Записаться на приём →</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts" id="contacts">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Как нас найти</div>
+      <h2 class="section-title">Контакты и адрес</h2>
+    </div>
+    <div class="contacts-grid reveal">
+      <div class="map-placeholder" style="font-size:0;overflow:hidden"><img src="images/map.png" alt="Карта" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+      <div class="contact-info">
+        <h3>Стоматология «Улыбка»</h3>
+        <div class="contact-row"><div class="contact-row-icon">📍</div><div class="contact-row-text"><strong>Адрес</strong><span>г. Москва, ул. Пушкина, д. 10, офис 201</span></div></div>
+        <div class="contact-row"><div class="contact-row-icon">📞</div><div class="contact-row-text"><strong>Телефон</strong><span><a href="tel:+74951234567" style="color:var(--teal);font-weight:700;text-decoration:none">+7 (495) 123-45-67</a></span></div></div>
+        <div class="contact-row"><div class="contact-row-icon">🕐</div><div class="contact-row-text"><strong>Режим работы</strong><span>Пн–Пт: 9:00–21:00 · Сб–Вс: 10:00–19:00</span></div></div>
+        <div class="contact-row"><div class="contact-row-icon">🚇</div><div class="contact-row-text"><strong>Метро</strong><span>Чистые пруды — 5 минут пешком</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">🦷 Стоматология «Улыбка»</div><p class="footer-desc">Современная частная клиника в Москве. Лечение взрослых и детей. Лицензия № ЛО-77-01-000000.</p></div>
+      <div><h4>Навигация</h4><ul class="footer-links"><li><a href="#services">Услуги</a></li><li><a href="#doctors">Врачи</a></li><li><a href="#pricing">Цены</a></li><li><a href="#appt">Запись</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Стоматология «Улыбка». Не является публичной офертой.</p></div>
+  </div>
+</footer>
+
+<script>
+  // Header shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('hdr').classList.toggle('shadow', window.scrollY > 10);
+  });
+
+  // Mobile menu
+  function toggleMenu(open) {
+    document.getElementById('mm').classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  // Accordion
+  function toggleAccord(id) {
+    const el = document.getElementById(id);
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.accord-item').forEach(a => a.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
+        const i = siblings.indexOf(e.target);
+        setTimeout(() => e.target.classList.add('in'), i * 90);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form
+  function submitAppt(e) {
+    e.preventDefault();
+    const btn = document.getElementById('apptBtn');
+    btn.textContent = '⏳ Отправляем…';
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = '✓ Запись принята! Ожидайте звонка.'; btn.style.background = '#22C55E'; btn.style.color = '#fff'; }, 1400);
+  }
+  // Back to top
+  window.addEventListener('scroll', function(){ var b=document.getElementById('btt'); if(b) b.classList.toggle('visible', window.scrollY > 400); }, { passive: true });
+</script>
+<button class="btt" id="btt" aria-label="Наверх" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</body>
+</html>
